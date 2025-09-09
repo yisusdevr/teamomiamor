@@ -1,0 +1,630 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #ffb3d1, #ffe6f2);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.title {
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: #d63384;
+    text-align: center;
+    margin-bottom: 50px;
+    text-shadow: 2px 2px 4px rgba(214, 51, 132, 0.3);
+    letter-spacing: 1px;
+}
+
+.envelope-container {
+    perspective: 1000px;
+    margin-bottom: 40px;
+}
+
+.envelope {
+    width: 600px;
+    height: 450px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+    cursor: pointer;
+}
+
+.envelope:hover {
+    transform: rotateX(-15deg) rotateY(5deg);
+}
+
+.envelope-body {
+    width: 100%;
+    height: 100%;
+    background: #ffe6f2;
+    border: 4px solid #d63384;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(214, 51, 132, 0.3);
+}
+
+.envelope-heart-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 4; /* Higher than .envelope-flap (z-index: 3) */
+    opacity: 1; /* Ensure it's visible by default */
+    transition: opacity 0.3s ease;
+}
+
+.envelope:hover .envelope-heart-icon {
+    opacity: 0;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #ffb3d1;
+    border: 4px solid #d63384;
+    border-radius: 20px;
+    transform-origin: bottom;
+    transition: transform 0.6s ease;
+    z-index: 3;
+}
+
+.envelope:hover .envelope-flap {
+    transform: rotateX(-180deg);
+}
+
+.letter-content {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    right: 30px;
+    bottom: 30px;
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.envelope:hover .letter-content {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.letter-textarea {
+    width: 100%;
+    height: 320px;
+    border: none;
+    outline: none;
+    font-family: 'Arial', sans-serif;
+    font-size: 16px;
+    color: #d63384;
+    background: transparent;
+    resize: none;
+    line-height: 1.6;
+    overflow-y: scroll;
+    padding-right: 10px;
+}
+
+.letter-textarea::-webkit-scrollbar {
+    width: 12px;
+}
+
+.letter-textarea::-webkit-scrollbar-track {
+    background: #ffe6f2;
+    border-radius: 6px;
+}
+
+.letter-textarea::-webkit-scrollbar-thumb {
+    background: #d63384;
+    border-radius: 6px;
+}
+
+.letter-textarea::-webkit-scrollbar-thumb:hover {
+    background: #b02a5b;
+}
+
+.instruction {
+    font-size: 1.5rem;
+    color: #d63384;
+    text-align: center;
+    font-weight: 500;
+    margin-top: 30px;
+}
+
+.search-bar {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 3px solid #d63384;
+    border-radius: 30px;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.search-bar input {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #d63384;
+    font-size: 16px;
+    width: 250px;
+}
+
+.search-bar input::placeholder {
+    color: #d63384;
+    opacity: 0.7;
+}
+
+.search-icon {
+    color: #d63384;
+    font-size: 20px;
+}
+
+.timestamp {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    color: rgba(214, 51, 132, 0.5);
+    font-size: 14px;
+}
+
+/* NUEVA SECCIÓN: UNIVERSO 3D */
+.universe-section {
+    width: 100%;
+    height: 100vh;
+    background: #000; /* Keep black background */
+    position: relative;
+    overflow: hidden;
+    margin-top: 50px;
+    padding: 0; /* Ensure no padding to maximize margins */
+}
+
+.universe-title {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #FF69B4; /* Pink color */
+    font-size: 3rem;
+    font-weight: bold;
+    text-shadow: 0 0 20px #FF69B4, 0 0 40px #FF69B4;
+    z-index: 10;
+    animation: titleGlow 2s ease-in-out infinite alternate;
+    font-family: 'Press Start 2P', cursive; /* Pixel font */
+}
+
+@keyframes titleGlow {
+    from { text-shadow: 0 0 20px #FF69B4, 0 0 40px #FF69B4; }
+    to { text-shadow: 0 0 30px #FF69B4, 0 0 60px #FF69B4; }
+}
+
+.stars-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(2px 2px at 20% 30%, #eee, transparent),
+                radial-gradient(2px 2px at 40% 70%, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 70% 40%, #fff, transparent),
+                radial-gradient(1px 1px at 90% 80%, rgba(255,255,255,0.6), transparent);
+    background-repeat: repeat;
+    background-size: 200px 100px;
+    animation: sparkle 3s linear infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+.love-message {
+    position: absolute;
+    color: #FF69B4; /* Pink color */
+    font-size: 2.5rem; /* Larger font size for visibility */
+    font-weight: bold;
+    text-shadow: 0 0 15px #FF69B4, 0 0 30px #FF69B4;
+    opacity: 0;
+    transform: translateZ(0) scale(0.5);
+    transition: all 1s ease;
+    z-index: 5;
+    font-family: 'Press Start 2P', cursive; /* Pixel font */
+}
+
+.love-message.visible {
+    opacity: 1;
+    transform: translateZ(0) scale(1);
+}
+
+.love-message:nth-child(odd) {
+    color: #FFC0CB; /* Lighter pink */
+    text-shadow: 0 0 15px #FFC0CB, 0 0 30px #FFC0CB;
+}
+
+.love-message:nth-child(3n) {
+    color: #C71585; /* Darker pink */
+    text-shadow: 0 0 15px #C71585, 0 0 30px #C71585;
+}
+
+.floating-hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.heart {
+    position: absolute;
+    color: #FF69B4; /* Pink color */
+    font-size: 2rem;
+    animation: floatUp 8s linear infinite;
+    opacity: 0;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.couple-photo-3d {
+    position: absolute;
+    width: 120px;
+    height: 150px;
+    background: linear-gradient(45deg, #FF69B4, #C71585); /* Pink gradient */
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    box-shadow: 0 0 30px rgba(255, 105, 180, 0.6);
+    opacity: 0;
+    transform: translateZ(0) scale(0.3);
+    transition: all 1.5s ease;
+    z-index: 4;
+    overflow: hidden; /* Ensure image fits */
+}
+
+.couple-photo-3d.visible {
+    opacity: 1;
+    transform: translateZ(0) scale(1);
+}
+
+.couple-photo-3d:hover {
+    transform: translateZ(0) scale(1.2);
+    box-shadow: 0 0 50px rgba(255, 105, 180, 0.9);
+}
+
+.couple-photo-3d img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Playlist Section Styles */
+.playlist-section {
+    margin-top: 60px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.playlist-title {
+    font-family: 'Arial', sans-serif; /* Adjusted font to match image */
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: #FF69B4; /* Color from image */
+    margin-bottom: 5px;
+}
+
+.playlist-subtitle {
+    font-family: 'Dancing Script', cursive; /* Assuming a script-like font for the subtitle */
+    font-size: 1.8rem;
+    color: #FFC0CB; /* Lighter pink */
+    margin-bottom: 40px;
+}
+
+/* Music Player Styles (redesigned) */
+.music-player-container {
+    position: relative; /* Changed from fixed to relative */
+    background: #FFF0F5; /* Light pink background */
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    width: 450px; /* Adjusted width for the image */
+    height: 180px; /* Adjusted height for the image */
+    display: flex;
+    flex-direction: column; /* Stack elements vertically */
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    z-index: 100;
+    border: 1px solid #FFC0CB; /* Subtle pink border */
+}
+
+.music-player {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+}
+
+.song-info {
+    color: #C71585; /* Darker pink for text */
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.song-title {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.artist-name {
+    font-size: 1.2rem;
+    opacity: 0.8;
+}
+
+.progress-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 90%; /* Adjusted width */
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px; /* Thinner progress bar */
+    background: #FFC0CB; /* Lighter pink for track */
+    border-radius: 3px;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-bar .progress {
+    height: 100%;
+    background: #FF69B4; /* Pink for progress */
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.1s linear;
+}
+
+.song-timer {
+    color: #C71585; /* Darker pink */
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Center the single button */
+    gap: 30px; /* This gap might not be needed now, but keeping it for flexibility */
+    margin-top: 10px;
+}
+
+.play-pause {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px; /* Larger play/pause */
+    height: 60px;
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
+}
+
+.play-pause:hover {
+    background-color: #ffe6f2; /* Lighter hover effect */
+}
+
+.play-pause img {
+    filter: brightness(1) sepia(1) hue-rotate(330deg) saturate(3); /* Pink tint for icons */
+    width: 48px; /* Larger play/pause icon */
+    height: 48px;
+}
+
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.5rem;
+    }
+    
+    .envelope {
+        width: 400px;
+        height: 350px;
+    }
+    
+    .letter-textarea {
+        height: 250px;
+        font-size: 14px;
+    }
+    
+    .search-bar {
+        position: relative;
+        margin-bottom: 20px;
+    }
+    
+    .search-bar input {
+        width: 200px;
+    }
+
+    .universe-title {
+        font-size: 2rem;
+    }
+
+    .love-message {
+        font-size: 1.5rem;
+    }
+
+    .couple-photo-3d {
+        width: 80px;
+        height: 100px;
+        font-size: 1rem;
+    }
+
+    .playlist-title {
+        font-size: 2.5rem;
+    }
+
+    .playlist-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .music-player-container {
+        width: 90%;
+        height: 160px;
+        padding: 15px;
+    }
+
+    .song-title {
+        font-size: 1.5rem;
+    }
+
+    .artist-name {
+        font-size: 1rem;
+    }
+
+    .progress-area {
+        width: 95%;
+    }
+
+    .play-pause {
+        width: 50px;
+        height: 50px;
+    }
+    .play-pause img {
+        width: 35px;
+        height: 35px;
+    }
+} 
+
+/* Time Together Section Styles */
+.time-together-section {
+    margin-top: 60px;
+    text-align: center;
+    padding: 20px;
+}
+
+.time-card {
+    background: #FFF0F5; /* Light pink background */
+    border: 3px solid #FF69B4; /* Pink border */
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    max-width: 500px;
+    margin: 0 auto;
+    font-family: 'Press Start 2P', cursive; /* Pixel font */
+}
+
+.time-card.hidden {
+    display: none;
+}
+
+.time-title {
+    font-size: 2rem;
+    color: #C71585; /* Darker pink */
+    margin-bottom: 15px;
+    text-shadow: 2px 2px #FFC0CB; /* Pixel art shadow */
+}
+
+.time-subtitle {
+    font-size: 1rem;
+    color: #FF69B4;
+    margin-bottom: 25px;
+}
+
+.time-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.time-btn {
+    background: #FF69B4; /* Pink button */
+    color: white;
+    border: 2px solid #C71585;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.time-btn:hover {
+    background-color: #C71585;
+    transform: translateY(-2px);
+}
+
+.loading-bar {
+    width: 100%;
+    height: 20px;
+    background: #FFC0CB; /* Lighter pink track */
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.loading-progress {
+    width: 0%;
+    height: 100%;
+    background: #FF69B4; /* Pink progress */
+    border-radius: 10px;
+    transition: width 0.5s ease-in-out;
+}
+
+.countdown-values p {
+    font-size: 1.5rem;
+    color: #C71585;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px #FFC0CB;
+}
+
+.countdown-values span {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #FF69B4;
+    display: inline-block;
+    min-width: 40px; /* Ensure consistent spacing */
+    text-align: right;
+} 

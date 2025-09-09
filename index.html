@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta Interactiva</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+    </style>
+</head>
+<body>
+   
+    <h1 class="title">FELIZ 1 AÑO Y 4 MESES MIAMOR <3</h1>
+
+    <!-- CARTAS ORIGINALES -->
+    <div class="envelope-container">
+        <div class="envelope">
+            <div class="envelope-body">
+                <div class="envelope-flap"></div>
+                <div class="letter-content">
+                    <textarea class="letter-textarea" readonly>Hoy celebramos un año y cuatro meses juntos, y aunque pareciera que el tiempo ha pasado volando, cuando miro hacia atrás me doy cuenta de todo lo que hemos vivido, aprendido y crecido de la mano. Ojalá no pienses ni por un segundo que se me olvidó este día, porque para mí es imposible… cada mes contigo es un tesoro, un capítulo más de nuestra historia que guardo con el corazón lleno de amor.
+
+                        Quiero darte las gracias, mi cielo, por todo lo que me has dado en este tiempo: por tu paciencia, por tus sonrisas que iluminan mis días, por tus abrazos que me hacen sentir en casa, y por tu amor que me hace sentir la persona más afortunada del mundo.
+                        
+                        Sé que estos últimos dos meses no han sido fáciles, que hemos tenido momentos de dudas y pruebas, pero créeme cuando te digo que nada de eso ha disminuido lo que siento por ti. Al contrario, me ha hecho ver con más claridad lo importante que eres para mí, lo mucho que necesito tu presencia, tu risa, tu voz, y esa forma tan tuya de hacer que todo tenga sentido.
+                        
+                        Si algo quiero que te quede claro hoy es esto: mi amor por ti no ha desaparecido, no desaparecerá jamás y siempre será infinito. Estoy dispuesto a esforzarme cada día más, a demostrarte que yo soy y siempre quiero ser tu niño, tu hombre ideal, tu compañero de vida. No quiero que jamás dudes de cuánto te amo, porque te lo demuestro no solo con palabras, sino con cada acción, con cada detalle, con cada pensamiento en el que siempre estás tú.
+                        
+                        Nunca cambies, amor, nunca dejes de ser tú, porque eres perfecta con tus virtudes y con tus defectos, con cada parte de ti que te hace única y especial. Yo te amo así, completa, sin condiciones, con la certeza de que eres la persona con la que quiero seguir construyendo mi vida.
+                        
+                        Te amo muchísimo, con el corazón, con el alma, con mi vida entera. Gracias por este año y cuatro meses, y gracias por ser tú… porque contigo aprendí lo que es amar de verdad.</textarea>
+                </div>
+                <div class="envelope-heart-icon">
+                    <img src="https://api.iconify.design/pixelarticons/heart.svg?color=%23FF69B4" alt="Heart" width="48" height="48">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <p class="instruction">Solo pasa el mouse por encima de la carta para abrirla y cerrarla</p>
+
+    <!-- Music Player Section (moved and redesigned) -->
+    <div class="playlist-section">
+        <h2 class="playlist-title"></h2>
+        <p class="playlist-subtitle" style="color:#C71585">La canción que siempre me recuerda a ti</p>
+        <div class="music-player-container">
+            <div class="music-player">
+                <div class="song-info">
+                    <p class="song-title">MEDIA LUNA</p>
+                    <p class="artist-name">Mora</p>
+                </div>
+                <div class="progress-area">
+                    <div class="progress-bar">
+                        <div class="progress"></div>
+                        <audio id="main-audio" src="music.mp3"></audio>
+                    </div>
+                    <div class="song-timer">
+                        <span class="current-time">0:00</span>
+                        <span class="max-duration">0:00</span>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button id="play-pause" class="play-pause">
+                        <img src="https://api.iconify.design/pixelarticons/play.svg?color=%23FF69B4" alt="Play" width="36" height="36">
+                    </button>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    <div class="time-together-section">
+        <!-- Initial Prompt -->
+        <div id="initialPrompt" class="time-card">
+            <p class="time-title">Tiempo que hemos estado juntos</p>
+            <p class="time-subtitle">Queres saber cuanto tiempo hemos estado juntos?</p>
+            <div class="time-buttons">
+                <button id="sureBtn" class="time-btn sure-btn">Segura</button>
+                <button id="maybeLaterBtn" class="time-btn maybe-later-btn">Despues</button>
+            </div>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loadingScreen" class="time-card hidden">
+            <p class="time-title">Calculando...</p>
+            <p class="time-subtitle">Calculando el tiempo que hemos estado juntos...</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+
+        <!-- Countdown Display -->
+        <div id="countdownDisplay" class="time-card hidden">
+            <p class="time-title">Hemos estado juntos por:</p>
+            <div class="countdown-values">
+                <p><span id="years">1</span> año</p>
+                <p><span id="months">5</span> meses</p>
+
+            </div>
+        </div>
+    </div>
+    <!-- NUEVA SECCIÓN: UNIVERSO 3D -->
+    <div class="universe-section">
+        <div class="stars-container"></div>
+
+        
+        <div class="floating-hearts" id="heartsContainer"></div>
+        
+        <!-- Los mensajes y fotos se agregarán dinámicamente con JavaScript -->
+        <!-- Placeholder images for the universe section -->
+        <div class="couple-photo-3d" style="top: 10%; left: 15%;"><img src="https://via.placeholder.com/120x150/FF69B4/FFFFFF?text=Photo1" alt="Couple Photo"></div>
+        <div class="couple-photo-3d" style="top: 30%; right: 20%;"><img src="https://via.placeholder.com/120x150/C71585/FFFFFF?text=Photo2" alt="Couple Photo"></div>
+        <div class="couple-photo-3d" style="top: 50%; left: 5%;"><img src="https://via.placeholder.com/120x150/FFC0CB/FFFFFF?text=Photo3" alt="Couple Photo"></div>
+        <div class="couple-photo-3d" style="top: 70%; right: 10%;"><img src="https://via.placeholder.com/120x150/FF69B4/FFFFFF?text=Photo4" alt="Couple Photo"></div>
+        <div class="couple-photo-3d" style="top: 20%; left: 40%;"><img src="https://via.placeholder.com/120x150/C71585/FFFFFF?text=Photo5" alt="Couple Photo"></div>
+    </div>
+
+    <!-- Time Together Section -->
+
+
+
+    <script>
+        // Mensajes de amor
+        const loveMessages = [
+            "Eres Preciosa",
+            "Mi Vida",
+            "My Love", 
+            "Te Amo",
+            "Amor de mi Vida",
+            "Me Encantas",
+            "Eres mi Todo",
+            "Mi Corazón",
+            "Para Siempre"
+        ];
+
+        // Posiciones para los mensajes
+        const messagePositions = [
+            { top: '10%', left: '10%' },
+            { top: '20%', right: '10%' },
+            { top: '30%', left: '15%' },
+            { top: '40%', right: '15%' },
+            { top: '50%', left: '5%' },
+            { top: '60%', right: '5%' },
+            { top: '70%', left: '20%' },
+            { top: '80%', right: '25%' },
+            { top: '15%', left: '70%' },
+            { top: '45%', left: '80%' }
+        ];
+
+        // Posiciones para las fotos de parejas
+        const photoPositions = [
+            { top: '20%', left: '30%' },
+            { top: '50%', right: '20%' },
+            { top: '70%', left: '25%' },
+            { top: '30%', right: '45%' },
+            { top: '60%', left: '10%' }
+        ];
+
+        // Crear mensajes dinámicamente
+        function createLoveMessages() {
+            loveMessages.forEach((message, index) => {
+                setTimeout(() => {
+                    const messageElement = document.createElement('div');
+                    messageElement.className = 'love-message';
+                    messageElement.textContent = message;
+                    
+                    // Aplicar posición
+                    const position = messagePositions[index % messagePositions.length];
+                    Object.assign(messageElement.style, position);
+                    
+                    document.querySelector('.universe-section').appendChild(messageElement);
+                    
+                    // Hacer visible con animación
+                    setTimeout(() => {
+                        messageElement.classList.add('visible');
+                    }, 100);
+                }, index * 800);
+            });
+        }
+
+        // Eliminar: Crear fotos de parejas dinámicamente (ahora son HTML estático)
+        // function createCouplePhotos() {
+        //     const photoTexts = ['💕 Nosotros', '💖 Amor', '💗 Juntos', '💘 Para Siempre', '💝 Mi Corazón'];
+            
+        //     photoTexts.forEach((text, index) => {
+        //         setTimeout(() => {
+        //             const photoElement = document.createElement('div');
+        //             photoElement.className = 'couple-photo-3d';
+        //             photoElement.innerHTML = text;
+                    
+        //             // Aplicar posición
+        //             const position = photoPositions[index % photoPositions.length];
+        //             Object.assign(photoElement.style, position);
+                    
+        //             document.querySelector('.universe-section').appendChild(photoElement);
+                    
+        //             // Hacer visible con animación
+        //             setTimeout(() => {
+        //                 photoElement.classList.add('visible');
+        //             }, 200);
+        //         }, (index * 1000) + 2000);
+        //     });
+        // }
+
+        // Crear corazones flotantes
+        function createFloatingHearts() {
+            const hearts = ['💕', '💖', '💗', '💘', '💝'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                
+                document.getElementById('heartsContainer').appendChild(heart);
+                
+                // Remover después de la animación
+                setTimeout(() => {
+                    heart.remove();
+                }, 8000);
+            }, 1500);
+        }
+
+        // Inicializar todo cuando se carga la página
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                createLoveMessages();
+                createFloatingHearts();
+            }, 1000);
+
+            const mainAudio = document.getElementById('main-audio');
+            const playPauseBtn = document.getElementById('play-pause');
+            const progressBar = document.querySelector('.progress-bar');
+            const progress = document.querySelector('.progress');
+            const currentTimeEl = document.querySelector('.current-time');
+            const maxDurationEl = document.querySelector('.max-duration');
+
+            let isPlaying = false;
+
+            function playSong() {
+                mainAudio.play();
+                isPlaying = true;
+                playPauseBtn.querySelector('img').src = "https://api.iconify.design/pixelarticons/pause.svg?color=%23d63384";
+                playPauseBtn.querySelector('img').alt = "Pause";
+            }
+
+            function pauseSong() {
+                mainAudio.pause();
+                isPlaying = false;
+                playPauseBtn.querySelector('img').src = "https://api.iconify.design/pixelarticons/play.svg?color=%23d63384";
+                playPauseBtn.querySelector('img').alt = "Play";
+            }
+
+            playPauseBtn.addEventListener('click', () => {
+                if (isPlaying) {
+                    pauseSong();
+                } else {
+                    playSong();
+                }
+            });
+
+            mainAudio.addEventListener('timeupdate', (e) => {
+                const { currentTime, duration } = e.target;
+                let progressWidth = (currentTime / duration) * 100;
+                progress.style.width = `${progressWidth}%`;
+
+                let minutes = Math.floor(currentTime / 60);
+                let seconds = Math.floor(currentTime % 60);
+                seconds = seconds < 10 ? `0${seconds}` : seconds;
+                currentTimeEl.innerText = `${minutes}:${seconds}`;
+
+                mainAudio.addEventListener('loadedmetadata', () => {
+                    let totalMinutes = Math.floor(mainAudio.duration / 60);
+                    let totalSeconds = Math.floor(mainAudio.duration % 60);
+                    totalSeconds = totalSeconds < 10 ? `0${totalSeconds}` : totalSeconds;
+                    maxDurationEl.innerText = `${totalMinutes}:${totalSeconds}`;
+                });
+            });
+
+            progressBar.addEventListener('click', (e) => {
+                let progressWidthVal = progressBar.clientWidth;
+                let clickedOffsetX = e.offsetX;
+                let songDuration = mainAudio.duration;
+
+                mainAudio.currentTime = (clickedOffsetX / progressWidthVal) * songDuration;
+                playSong();
+            });
+        });
+
+        // Time Together Section JavaScript
+        const initialPrompt = document.getElementById('initialPrompt');
+        const loadingScreen = document.getElementById('loadingScreen');
+        const countdownDisplay = document.getElementById('countdownDisplay');
+        const sureBtn = document.getElementById('sureBtn');
+        const maybeLaterBtn = document.getElementById('maybeLaterBtn');
+
+        const yearsSpan = document.getElementById('years');
+        const monthsSpan = document.getElementById('months');
+        const daysSpan = document.getElementById('days');
+        const hoursSpan = document.getElementById('hours');
+        const minutesSpan = document.getElementById('minutes');
+        const secondsSpan = document.getElementById('seconds');
+
+        // Set your special date here (Year, Month (0-indexed), Day)
+        const specialDate = new Date(2024, 4, 8); // Example: June 12, 2021
+
+        function updateCountdown() {
+            const now = new Date();
+            let diff = now.getTime() - specialDate.getTime(); // Difference in milliseconds
+
+            if (diff < 0) {
+                // If the special date is in the future, display 0s or a message
+                yearsSpan.textContent = 0;
+                monthsSpan.textContent = 0;
+                daysSpan.textContent = 0;
+                hoursSpan.textContent = 0;
+                minutesSpan.textContent = 0;
+                secondsSpan.textContent = 0;
+                return;
+            }
+
+            // Calculate years, months, days, hours, minutes, seconds
+            const totalSeconds = Math.floor(diff / 1000);
+            const totalMinutes = Math.floor(totalSeconds / 60);
+            const totalHours = Math.floor(totalMinutes / 60);
+            const totalDays = Math.floor(totalHours / 24);
+
+            const years = Math.floor(totalDays / 365.25); // Account for leap years
+            const remainingDaysAfterYears = totalDays % 365.25;
+
+            // Approximate months (this can be tricky for exact calculation, using average days per month)
+            const months = Math.floor(remainingDaysAfterYears / 30.44);
+            const remainingDaysAfterMonths = Math.floor(remainingDaysAfterYears % 30.44);
+
+            const days = remainingDaysAfterMonths;
+            const hours = totalHours % 24;
+            const minutes = totalMinutes % 60;
+            const seconds = totalSeconds % 60;
+
+            yearsSpan.textContent = years;
+            monthsSpan.textContent = months;
+            daysSpan.textContent = days;
+            hoursSpan.textContent = hours;
+            minutesSpan.textContent = minutes;
+            secondsSpan.textContent = seconds;
+        }
+
+        sureBtn.addEventListener('click', () => {
+            initialPrompt.classList.add('hidden');
+            loadingScreen.classList.remove('hidden');
+
+            const loadingProgress = document.querySelector('.loading-progress');
+            let progressWidth = 0;
+            const interval = setInterval(() => {
+                progressWidth += 10; // Increase by 10% each time
+                loadingProgress.style.width = `${progressWidth}%`;
+                if (progressWidth >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        loadingScreen.classList.add('hidden');
+                        countdownDisplay.classList.remove('hidden');
+                        updateCountdown(); // Initial call to display values
+                        setInterval(updateCountdown, 1000); // Update every second
+                    }, 500); // Short delay before showing countdown
+                }
+            }, 200); // Update loading bar every 200ms
+        });
+
+        maybeLaterBtn.addEventListener('click', () => {
+            // Optionally, you can add some animation or message here
+            alert('HACELOO AHORITAA');
+        });
+    </script>
+</body>
+</html>
